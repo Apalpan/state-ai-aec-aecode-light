@@ -1,5 +1,5 @@
 /* =========================================================================
-   Cápsula · Fundamentos de IA en simple
+   Cápsula · Fundamentos de IA
    Contenido didáctico. Cada concepto se explica en 4 partes:
      que = Qué es · img = Imagínalo así · ej = Ejemplo · imp = Por qué te importa
    Fuente: material formativo «Fundamentos de IA para profesionales».

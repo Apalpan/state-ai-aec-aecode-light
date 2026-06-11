@@ -1,5 +1,5 @@
 /* =========================================================================
-   Cápsula · Fundamentos de IA en simple
+   Cápsula · Fundamentos de IA
    Módulo didáctico interactivo dentro del deck. Movimiento earned, sólo
    transform/opacity, <300ms, con ruta de reduced-motion y teclado.
    ========================================================================= */
@@ -20,7 +20,7 @@ function CapHead({ step, title, lead }: { step?: string; title: ReactNode; lead?
     <header className="cap-head up" style={st(0)}>
       <p className="cap-eyebrow">
         <span className="cap-badge">Cápsula</span>
-        <span className="cap-name">Fundamentos de IA en simple</span>
+        <span className="cap-name">Fundamentos de IA</span>
         {step && <span className="cap-step tnum">{step}</span>}
       </p>
       <h2 className="s-title cap-title">{title}</h2>

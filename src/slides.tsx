@@ -2,22 +2,17 @@ import type { CSSProperties, ReactNode } from 'react'
 import Figure from './components/Figure'
 import StatCard from './components/StatCard'
 import AnimatedValue from './components/CountUp'
-import { Timeline, GenAIProcess, ConceptLadder, ToolBoard, PricingTiers, Breakthroughs } from './components/Visuals'
-import {
-  CapIntro, CapCimientos, CapLenguaje, CapTokens, CapHoy, CapExpertos, CapColaborador, CapImporta,
-} from './components/Capsule'
+import { ConceptLadder, GenAIProcess, PricingTiers, Timeline, ToolBoard } from './components/Visuals'
 import type { SlideDef } from './components/Deck'
 import type { Figure as Fig } from './lib/chartOptions'
 import global from '../data/global.json'
 import sources from '../data/sources.json'
-import survey from '../data/survey.json'
 import worldRaw from '../data/world.json'
 
 const W: any = worldRaw
 const PDF = `${import.meta.env.BASE_URL}Informe-IA-AEC-2026.pdf`
 const st = (i: number): CSSProperties => ({ ['--i' as any]: i })
 
-/* ----------------------------- helpers de slide ----------------------- */
 function Head({ num, eyebrow, title, lead }: { num: string; eyebrow: string; title: ReactNode; lead?: ReactNode }) {
   return (
     <header className="s-head up" style={st(0)}>
@@ -28,45 +23,52 @@ function Head({ num, eyebrow, title, lead }: { num: string; eyebrow: string; tit
     </header>
   )
 }
+
 function Insights({ items }: { items: string[] }) {
   return <ul className="insights compact">{items.map((t, i) => <li key={i} dangerouslySetInnerHTML={{ __html: t }} />)}</ul>
 }
+
 function SourceNote({ fig }: { fig: any }) {
   return <p className="src-note up" style={st(3)}><b>Fuente:</b> {fig.source}{fig.note ? <> · {fig.note}</> : null}</p>
 }
-function Plain({ text, i = 2 }: { text: string; i?: number }) {
-  return <div className="plain up" style={st(i)}><p dangerouslySetInnerHTML={{ __html: text }} /></div>
+
+function PresenterNote({ children, i = 2 }: { children: ReactNode; i?: number }) {
+  return <div className="presenter-note up" style={st(i)}>{children}</div>
 }
 
-/* ================================ PORTADA ============================== */
 function Cover() {
-  const { meta } = global
   return (
     <div className="cover">
-      <p className="cover-eyebrow up" style={st(0)}>{meta.edition} · Observatorio del estado de la IA</p>
-      <h1 className="cover-title up" style={st(1)}>
-        El estado de la <span className="grad">Inteligencia&nbsp;Artificial</span><br />y su brecha en el sector AEC
+      <img className="cover-logo up" style={st(0)} src={`${import.meta.env.BASE_URL}assets/aecode-logo-principal-fondo-blanco.png`} alt="AECODE" />
+      <p className="cover-eyebrow up" style={st(1)}>AECODE Light · Masterclass para profesionales AEC</p>
+      <h1 className="cover-title up" style={st(2)}>
+        Estado actual de la <span className="grad">Inteligencia Artificial</span><br />y oportunidad en AEC
       </h1>
-      <p className="cover-lead up" style={st(2)}>
-        Del mundo a la obra: qué tan lejos llegó la IA, qué tan rápido avanza y por qué la construcción —el sector más grande de la economía— es el que menos la usa.
+      <p className="cover-lead up" style={st(3)}>
+        Una lectura clara para entender qué cambió, qué pueden hacer los modelos actuales y por qué arquitectura, ingeniería y construcción necesitan convertir la IA en habilidad, proceso y evidencia.
       </p>
+      <div className="cover-meta up" style={st(4)}>
+        <span className="chip">AI Construction Summit</span>
+        <span className="chip">Reto IA 3 Días</span>
+        <span className="chip">Radar AECODE 2026</span>
+        <span className="chip">{global.meta.event}</span>
+      </div>
     </div>
   )
 }
 
-/* ============================== LA PARADOJA =========================== */
 const PARADOX = [
-  { v: '88%', l: 'del mundo ya usa IA en alguna función', s: 'McKinsey · State of AI 2025', a: 'green' },
-  { v: '<12%', l: 'de la construcción la usa de forma regular', s: 'RICS · AI in Construction 2025', a: 'red' },
-  { v: '84,8%', l: 'de exposición a la IA en arquitectura e ingeniería', s: 'Anthropic Economic Index', a: 'blue' },
+  { v: 'US$13T+', l: 'ecosistema construcción global', s: 'McKinsey / BCG / Oxford Economics', a: 'blue' },
+  { v: '0,7%', l: 'productividad anual histórica en construcción', s: 'McKinsey 2025', a: 'red' },
+  { v: '84,8%', l: 'exposición potencial a IA en arquitectura e ingeniería', s: 'Anthropic Economic Index', a: 'green' },
 ]
+
 function ParadoxSlide() {
   return (
     <>
-      <Head num="00" eyebrow="El punto de partida"
-        title="La paradoja del gigante dormido"
-        lead="El sector más grande de la economía mundial es también el menos digitalizado. La IA ya es mainstream corporativo; en la obra, sigue atrapada entre la curiosidad y el piloto." />
-      <div className="grid g3 keep anchors up" style={st(1)}>
+      <Head num="00" eyebrow="El punto de partida" title="La paradoja del AEC"
+        lead="El sector que más construye valor físico todavía captura poco valor digital. La IA no llega como moda: llega como una forma nueva de crear, consultar, comparar, automatizar y decidir." />
+      <div className="paradox-board up" style={st(1)}>
         {PARADOX.map((a, i) => (
           <div key={i} className={`anchor ${a.a}`}>
             <div className="v tnum"><AnimatedValue text={a.v} /></div>
@@ -74,116 +76,104 @@ function ParadoxSlide() {
             <div className="s">{a.s}</div>
           </div>
         ))}
+        <div className="paradox-flow">
+          <span>Mercado enorme</span>
+          <span className="pf-dot" />
+          <span>Productividad baja</span>
+          <span className="pf-dot" />
+          <span>IA como palanca</span>
+        </div>
       </div>
     </>
   )
 }
 
-/* =============================== TESIS =============================== */
-function ThesisSlide() {
-  const t = W.thesis
+function CoreIdeaSlide() {
   return (
     <div className="thesis">
-      <p className="thesis-kicker up" style={st(0)}>{t.kicker}</p>
-      <p className="thesis-lead up" style={st(1)}>{t.lead}</p>
-      <p className="thesis-hl up" style={st(2)}>{t.highlight}</p>
-      <p className="thesis-foot up" style={st(3)}>{t.foot}</p>
+      <p className="thesis-kicker up" style={st(0)}>Idea central</p>
+      <p className="thesis-lead up" style={st(1)}>La brecha no está entre humanos e IA.</p>
+      <p className="thesis-hl up" style={st(2)}>Está entre quien usa la IA como chat y quien la convierte en sistema de trabajo.</p>
+      <p className="thesis-foot up" style={st(3)}>En AEC esa brecha es una oportunidad de productividad, seguridad, trazabilidad y aprendizaje verificable.</p>
     </div>
   )
 }
 
-/* =================== ADOPCIÓN MÁS RÁPIDA DE LA HISTORIA ============== */
 function AdoptionSpeedSlide() {
-  const r = W.reach
   return (
     <>
-      <Head num="01" eyebrow="La velocidad" title={W.adoptionSpeed.title}
-        lead="Ni la computadora, ni el internet, ni el celular se expandieron tan rápido. Lo que a otras tecnologías les tomó una década, a la IA le tomó meses." />
+      <Head num="01" eyebrow="La velocidad" title="La adopción más rápida de la historia"
+        lead="Ni la computadora, ni internet, ni el smartphone se expandieron tan rápido. Lo que antes tomaba años ahora ocurre en meses." />
       <div className="slide-two up" style={st(1)}>
         <Figure fig={W.adoptionSpeed as Fig} height={270} />
-        <div className="grid stat-col">{r.stats.map((s: any, i: number) => <StatCard key={i} {...s} />)}</div>
+        <div className="grid stat-col">{W.reach.stats.map((s: any, i: number) => <StatCard key={i} {...s} />)}</div>
       </div>
-      <Plain text={W.adoptionSpeed.plain} />
+      <PresenterNote>
+        <b>Para explicar en vivo:</b> la velocidad de adopción importa porque reduce el tiempo disponible para aprender. En AEC no basta con observar: hay que practicar con casos, documentos, datos y procesos reales.
+      </PresenterNote>
     </>
   )
 }
 
-/* ===================== LA FRONTERA EN VIVO (Fable 5) ================ */
 function FrontierSlide() {
   const f = W.frontier
   return (
     <>
-      <Head num="02" eyebrow="La frontera, en vivo" title={f.title} lead={f.lead} />
-      <div className="frontier-flag up" style={st(1)}><span className="pulse" aria-hidden="true" /> Anunciado el 9 jun 2026</div>
-      <div className="grid g2 keep stat-grid up" style={st(2)}>
-        {f.stats.map((s: any, i: number) => <StatCard key={i} {...s} />)}
+      <Head num="02" eyebrow="La frontera, en vivo" title="Claude Fable 5: la frontera se movió ayer"
+        lead="La IA cambia en tiempo real. El 9 de junio de 2026 Anthropic anunció Claude Fable 5 y Mythos 5, orientados a conocimiento complejo, software, visión, memoria y ciencias de la vida." />
+      <div className="frontier-showcase up" style={st(1)}>
+        <div className="frontier-card">
+          <span className="frontier-flag"><span className="pulse" aria-hidden="true" /> Anunciado · 9 jun 2026</span>
+          <div className="model-orbit" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+            <b>Fable 5</b>
+          </div>
+          <h3>El mensaje para la clase</h3>
+          <p>No memorices marcas. Aprende a leer capacidad, contexto, costo, seguridad y tarea. El modelo que hoy lidera puede cambiar mañana.</p>
+        </div>
+        <div className="grid g2 keep stat-grid">
+          {f.stats.map((s: any, i: number) => <StatCard key={i} {...s} />)}
+        </div>
       </div>
       <p className="src-note up" style={st(3)}><b>Fuente:</b> {f.source} · {f.note}</p>
     </>
   )
 }
 
-/* ============================== HISTORIA ============================= */
 function HistorySlide() {
   return (
     <>
-      <Head num="03" eyebrow="Contexto" title={W.history.title}
-        lead="Para entender hacia dónde va la IA conviene ver de dónde viene: 70 años de avances que se aceleraron con el Transformer (2017) y explotaron con ChatGPT (2022)." />
+      <Head num="03" eyebrow="Contexto" title="Historia breve de la IA: de teoría a sistema operativo"
+        lead="La IA no apareció de la nada. Es el resultado de 70 años de investigación que se aceleraron con deep learning, el Transformer y la llegada de modelos generativos al público." />
       <Timeline events={W.history.events} />
       <SourceNote fig={W.history} />
     </>
   )
 }
 
-/* ======================= IA GENERATIVA + TOKENS ===================== */
-function GenAISlide() {
-  const g = W.genai
-  return (
-    <>
-      <Head num="04" eyebrow="Fundamentos" title={g.title}
-        lead="Un modelo de lenguaje no «sabe»: predice el siguiente token. Entender esto es lo que separa usar la IA con criterio de usarla a ciegas." />
-      <GenAIProcess steps={g.steps} tokens={g.tokenExample} note={g.tokenNote} />
-      <SourceNote fig={g} />
-    </>
-  )
-}
+const FOUNDATIONS = [
+  { k: 'IA', d: 'Sistemas que realizan tareas asociadas a inteligencia: percibir, razonar, generar o decidir.', icon: 'AI' },
+  { k: 'Machine Learning', d: 'La máquina aprende patrones desde datos, sin programar cada regla a mano.', icon: 'ML' },
+  { k: 'Deep Learning', d: 'Redes neuronales profundas capaces de reconocer patrones complejos.', icon: 'DL' },
+  { k: 'Modelo', d: 'El resultado entrenado que usamos para responder, clasificar, crear o predecir.', icon: 'M' },
+]
 
-/* ============================== CONCEPTOS ============================ */
-function ConceptsSlide() {
+function FoundationsSlide() {
   return (
     <>
-      <Head num="05" eyebrow="Lenguaje mínimo" title={W.concepts.title}
-        lead="No es lo mismo un chatbot que un agente o un workflow. Distinguirlos evita expectativas falsas y riesgos de soltar autonomía donde no toca." />
-      <ConceptLadder items={W.concepts.items} />
-      <SourceNote fig={W.concepts} />
-    </>
-  )
-}
-
-/* ======================= CRECIMIENTO EXPONENCIAL ==================== */
-function ComputeSlide() {
-  return (
-    <>
-      <Head num="06" eyebrow="Por qué se aceleró todo" title="Crecimiento exponencial: el motor es el cómputo"
-        lead="El cómputo usado para entrenar los modelos frontera se duplica cada ~6 meses. No es una mejora lineal: es una curva que rompe la intuición." />
-      <div className="up" style={st(1)}><Figure fig={W.compute as Fig} height={360} /></div>
-    </>
-  )
-}
-
-/* ============================ SINGULARIDAD ========================== */
-function SingularitySlide() {
-  const s = W.singularity
-  return (
-    <>
-      <Head num="07" eyebrow="El debate" title={s.title} lead={s.note} />
-      <div className="slide-two up" style={st(1)}>
-        <Figure fig={s as Fig} height={320} />
-        <div className="stack">
-          {s.milestones.map((m: any, i: number) => (
-            <div className="ms-row" key={i} style={st(i + 1)}>
-              <span className="ms-i">{i + 1}</span>
-              <div><b>{m.t}</b><span className="ms-d">{m.d}</span></div>
+      <Head num="04" eyebrow="Fundamentos" title="Conceptos clave para dominar la IA como habilidad"
+        lead="Antes de hablar de herramientas, conviene ordenar el lenguaje. La IA es el paraguas; machine learning, deep learning y modelos son capas del mismo sistema." />
+      <div className="foundations up" style={st(1)}>
+        <div className="foundation-nest" aria-hidden="true">
+          {FOUNDATIONS.map((f, i) => <span key={f.k} style={st(i)}>{f.icon}</span>)}
+        </div>
+        <div className="foundation-list">
+          {FOUNDATIONS.map((f, i) => (
+            <div className="foundation-item" key={f.k} style={st(i + 1)}>
+              <b>{f.k}</b>
+              <p>{f.d}</p>
             </div>
           ))}
         </div>
@@ -192,229 +182,334 @@ function SingularitySlide() {
   )
 }
 
-/* =========================== ESTADO IA 2025 ======================== */
-function StateSlide() {
-  const s = W.stateStats
+function LanguageSlide() {
+  const items = [
+    { k: 'LLM', does: 'Modelo entrenado para entender y generar lenguaje.', risk: 'No conoce verdad: calcula probabilidad.', lvl: 1 },
+    { k: 'Prompt', does: 'Instrucción que define rol, contexto, tarea, formato y criterio.', risk: 'Una pregunta vaga produce una respuesta vaga.', lvl: 2 },
+    { k: 'Contexto', does: 'Información que el modelo tiene disponible para responder.', risk: 'Si falta contexto, inventa o generaliza.', lvl: 3 },
+    { k: 'Validación', does: 'Revisión humana con fuente, criterio y evidencia.', risk: 'Más razonamiento no significa más verdad.', lvl: 4 },
+  ]
   return (
     <>
-      <Head num="08" eyebrow="El mundo hoy" title={s.title}
-        lead="La IA dejó de ser experimento: es infraestructura de trabajo. Pero entre usarla y escalarla con impacto real todavía hay un abismo." />
-      <div className="grid g3 keep stat-grid up" style={st(1)}>
-        {s.items.map((it: any, i: number) => <StatCard key={i} {...it} />)}
-      </div>
-      <p className="src-note up" style={st(2)}><b>Fuente:</b> {s.source}</p>
+      <Head num="05" eyebrow="Lenguaje mínimo" title="LLM, prompt, contexto y validación"
+        lead="Un modelo de lenguaje no piensa como una persona. Predice texto útil a partir de patrones. Por eso la calidad depende de lo que le pedimos y de cómo validamos." />
+      <ConceptLadder items={items} />
     </>
   )
 }
 
-/* ============================ BENCHMARKS =========================== */
+function TokensSlide() {
+  return (
+    <>
+      <Head num="06" eyebrow="Cómo lee la IA" title="Tokens y ventana de contexto"
+        lead="Los modelos no leen páginas completas como nosotros: dividen el texto en tokens y solo pueden atender lo que entra en su ventana de contexto." />
+      <div className="tokens-board up" style={st(1)}>
+        <div className="token-strip">
+          {['La', 'IA', 'lee', 'por', 'trozos', 'y', 'usa', 'contexto'].map((t, i) => <span className="token" key={t} style={st(i)}>{t}</span>)}
+        </div>
+        <div className="context-window">
+          <span className="cw-title">Ventana de contexto</span>
+          <div className="cw-pages">
+            {Array.from({ length: 9 }).map((_, i) => <span key={i} data-state={i < 6 ? 'in' : 'out'} />)}
+          </div>
+          <p>Lo que queda fuera no se usa. Para documentos largos: dividir, resumir, citar y recuperar por partes.</p>
+        </div>
+        <div className="token-rule">
+          <b>Regla práctica</b>
+          <span>Más contexto ayuda, pero contexto desordenado también confunde.</span>
+        </div>
+      </div>
+    </>
+  )
+}
+
+function GenAISlide() {
+  const g = W.genai
+  return (
+    <>
+      <Head num="07" eyebrow="IA generativa" title="Cómo funciona la IA generativa"
+        lead="La IA generativa produce texto, imágenes, código, audio o video siguiendo patrones aprendidos. Su salida puede ser brillante, pero siempre debe revisarse." />
+      <GenAIProcess steps={g.steps} tokens={g.tokenExample} note={g.tokenNote} />
+      <SourceNote fig={g} />
+    </>
+  )
+}
+
+function PredictiveVsGenerativeSlide() {
+  const rows = [
+    { k: 'IA predictiva', q: '¿Qué va a pasar?', d: 'Pronostica, clasifica y detecta riesgos usando datos históricos.', ex: 'probabilidad de atraso, costo esperado, riesgo de seguridad' },
+    { k: 'IA generativa', q: '¿Qué puedo crear o explicar?', d: 'Genera contenido nuevo: texto, código, imágenes, resúmenes, alternativas.', ex: 'minuta, propuesta, one page, matriz de riesgos' },
+    { k: 'IA agéntica', q: '¿Qué pasos debe ejecutar?', d: 'Planifica y usa herramientas para completar una tarea con supervisión.', ex: 'revisar documentos, crear tareas, enviar borradores, actualizar dashboard' },
+  ]
+  return (
+    <>
+      <Head num="08" eyebrow="Tipos de IA" title="Generativa, predictiva y agéntica"
+        lead="No toda IA sirve para lo mismo. Elegir bien evita expectativas falsas y ayuda a convertir una demo en proceso real." />
+      <div className="ai-types up" style={st(1)}>
+        {rows.map((r, i) => (
+          <div className="ai-type" key={r.k} style={st(i + 1)}>
+            <span className="ai-type-q">{r.q}</span>
+            <h3>{r.k}</h3>
+            <p>{r.d}</p>
+            <em>{r.ex}</em>
+          </div>
+        ))}
+      </div>
+    </>
+  )
+}
+
+function RagFineTuningSlide() {
+  return (
+    <>
+      <Head num="09" eyebrow="Especialización" title="Fine-tuning vs RAG: dos formas de volver útil una IA"
+        lead="Si quieres que la IA trabaje con tu organización, no siempre necesitas reentrenar. Muchas veces basta con darle acceso ordenado a documentos y datos mediante RAG." />
+      <div className="rag-ft up" style={st(1)}>
+        <div className="path-card ft">
+          <span className="path-tag">Fine-tuning</span>
+          <h3>La IA aprende un estilo o patrón</h3>
+          <div className="path-flow"><span>Dataset curado</span><b>→</b><span>Ajuste del modelo</span><b>→</b><span>Modelo especializado</span></div>
+          <p>Útil cuando necesitas comportamiento repetible, formato estable o dominio muy específico.</p>
+        </div>
+        <div className="path-card rag">
+          <span className="path-tag">RAG</span>
+          <h3>La IA consulta tu archivo antes de responder</h3>
+          <div className="path-flow"><span>Pregunta</span><b>→</b><span>Búsqueda por embeddings</span><b>→</b><span>Respuesta con fuentes</span></div>
+          <p>Útil para contratos, normas, manuales, actas, RFIs, especificaciones, reportes y conocimiento interno.</p>
+        </div>
+        <div className="embedding-line"><b>Embedding:</b> convierte texto en coordenadas semánticas para encontrar documentos aunque uses otras palabras.</div>
+      </div>
+    </>
+  )
+}
+
+function AgentsConceptSlide() {
+  return (
+    <>
+      <Head num="10" eyebrow="De herramienta a colaborador" title="Chatbot, asistente, agente y workflow"
+        lead="El salto no es tener otra app. El salto es pasar de una conversación suelta a un flujo con entradas, herramientas, validación humana y registro." />
+      <ConceptLadder items={W.concepts.items} />
+      <PresenterNote>
+        <b>Idea para presentar:</b> un agente sin control es riesgo. Un workflow con humano en el punto correcto es productividad con trazabilidad.
+      </PresenterNote>
+    </>
+  )
+}
+
+function ComputeSlide() {
+  return (
+    <>
+      <Head num="11" eyebrow="Por qué se acelera" title="El motor invisible: cómputo, datos y arquitectura"
+        lead="La capacidad de los modelos crece por más cómputo, mejores datos, arquitecturas más eficientes y entrenamiento orientado a razonamiento y herramientas." />
+      <div className="slide-two up" style={st(1)}>
+        <Figure fig={W.compute as Fig} height={320} />
+        <Insights items={[
+          'La curva no es lineal: pequeñas mejoras acumuladas producen saltos visibles.',
+          'Más capacidad no elimina la validación humana; sube el valor del criterio profesional.',
+          'Para AEC, la pregunta no es solo “qué modelo uso”, sino “qué proceso voy a mejorar”.',
+        ]} />
+      </div>
+    </>
+  )
+}
+
+function SingularitySlide() {
+  return (
+    <>
+      <Head num="12" eyebrow="El debate" title="Singularidad: una curva para conversar, no una fecha para vender"
+        lead="La discusión importante no es adivinar el día exacto de una AGI. Es entender que las capacidades se acercan a tareas cada vez más largas, complejas y autónomas." />
+      <div className="singularity-board up" style={st(1)}>
+        <div className="singularity-curve" aria-hidden="true">
+          <span className="human-line">referencia humana</span>
+          {W.singularity.milestones.map((m: any, i: number) => (
+            <div className="curve-node" key={m.t} style={{ left: `${12 + i * 25}%`, bottom: `${14 + i * 17}%` }}>
+              <b>{m.t}</b>
+              <small>{m.d}</small>
+            </div>
+          ))}
+        </div>
+        <div className="singularity-read">
+          <b>Cómo explicarlo sin exagerar</b>
+          <p>La curva representa capacidad relativa por tarea. No prueba que la IA “sea humana”; muestra que cada año más actividades entran en zona asistible o automatizable.</p>
+          <p>Conclusión práctica: aprende a definir tareas, límites, validación y responsabilidad.</p>
+        </div>
+      </div>
+    </>
+  )
+}
+
+function StateSlide() {
+  return (
+    <>
+      <Head num="13" eyebrow="El mundo hoy" title="Estado de la IA: adopción alta, escalamiento difícil"
+        lead="Usar IA ya es común; convertirla en proceso medible todavía es difícil. Esa diferencia separa curiosidad de ventaja operativa." />
+      <div className="grid g3 keep stat-grid up" style={st(1)}>
+        {W.stateStats.items.map((it: any, i: number) => <StatCard key={i} {...it} />)}
+      </div>
+      <p className="src-note up" style={st(2)}><b>Fuente:</b> {W.stateStats.source}</p>
+    </>
+  )
+}
+
 function BenchmarksSlide() {
   return (
     <>
-      <Head num="09" eyebrow="Capacidad" title={W.benchmarks.title}
-        lead="En benchmarks que en 2023 eran casi imposibles, los modelos pasaron a resolver la mayoría en un solo año. SWE-bench (código real) saltó de 4,4 % a 71,7 %." />
-      <div className="up" style={st(1)}><Figure fig={W.benchmarks as Fig} height={360} /></div>
+      <Head num="14" eyebrow="Capacidad" title="Benchmarks: la IA ya resuelve tareas que antes parecían reservadas a expertos"
+        lead="Un benchmark no representa todo el trabajo real, pero muestra tendencia: los modelos avanzan rápido en código, ciencia, razonamiento y uso de herramientas." />
+      <div className="slide-two up" style={st(1)}>
+        <Figure fig={W.benchmarks as Fig} height={320} />
+        <Insights items={[
+          'No presentes el gráfico como “la IA ya es humana en todo”.',
+          'Preséntalo como señal de avance: tareas difíciles se vuelven asistibles.',
+          'En AEC, esto importa para revisar documentos, generar alternativas y auditar riesgos.',
+        ]} />
+      </div>
     </>
   )
 }
 
-/* ===================== HUMANITY'S LAST EXAM ======================== */
-function HleSlide() {
+const OFFICIAL_BENCHMARKS = [
+  { label: 'Terminal-Bench 2.0', note: 'workflows CLI', gpt: 82.7, claude: 69.4, gemini: 68.5 },
+  { label: 'GDPval', note: 'knowledge work', gpt: 84.9, claude: 80.3, gemini: 67.3 },
+  { label: 'OSWorld-Verified', note: 'uso de computadora', gpt: 78.7, claude: 78.0, gemini: null },
+  { label: 'GPQA Diamond', note: 'ciencia avanzada', gpt: 93.6, claude: 94.2, gemini: 94.3 },
+  { label: 'HLE sin herramientas', note: 'preguntas expertas', gpt: 41.4, claude: 46.9, gemini: 44.4 },
+]
+
+function BenchmarkRow({ row }: { row: typeof OFFICIAL_BENCHMARKS[number] }) {
+  const cells = [
+    { k: 'GPT-5.5', v: row.gpt, c: 'blue' },
+    { k: 'Claude Opus 4.7', v: row.claude, c: 'green' },
+    { k: 'Gemini 3.1 Pro', v: row.gemini, c: 'purple' },
+  ]
+  return (
+    <div className="bench-row">
+      <div className="bench-label"><b>{row.label}</b><span>{row.note}</span></div>
+      {cells.map((c) => (
+        <div className="bench-cell" key={c.k} data-accent={c.c}>
+          {c.v == null ? <span className="bench-na">s/d</span> : <><span className="bench-bar" style={{ width: `${c.v}%` }} /><b className="tnum">{c.v}%</b></>}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function FrontierBenchmarksSlide() {
   return (
     <>
-      <Head num="10" eyebrow="Qué puede hacer" title={W.hle.title}
-        lead="3.000 expertos crearon «Humanity's Last Exam»: 2.500 preguntas tan difíciles que solo un PhD las responde. Lo publicó Nature en enero de 2026." />
-      <div className="up" style={st(1)}><Figure fig={W.hle as Fig} height={300} /></div>
-      <Plain text={W.hle.plain} />
+      <Head num="15" eyebrow="Modelos frontera" title="La batalla real se lee por tarea, no por marca"
+        lead="La comparación útil no es “qué IA es mejor”, sino qué modelo funciona mejor para código, conocimiento, uso de computadora, ciencia o razonamiento con herramientas." />
+      <div className="benchmark-board up" style={st(1)}>
+        <div className="bench-head"><span>Benchmark oficial</span><span>GPT-5.5</span><span>Claude</span><span>Gemini</span></div>
+        {OFFICIAL_BENCHMARKS.map((row) => <BenchmarkRow row={row} key={row.label} />)}
+      </div>
+      <PresenterNote>
+        <b>Lectura para la ponencia:</b> los datos provienen de tablas oficiales publicadas por OpenAI para GPT-5.5 y comparativos incluidos allí. Google publicó métricas propias para Gemini 3.5 Flash en I/O 2026; la regla sigue siendo validar con la tarea concreta.
+      </PresenterNote>
     </>
   )
 }
 
-/* ============================ BREAKTHROUGHS ======================== */
-function BreakthroughsSlide() {
-  return (
-    <>
-      <Head num="11" eyebrow="Qué puede hacer" title={W.breakthroughs.title}
-        lead="No son demos de laboratorio: son resultados de 2025–2026 con fuente. La IA ya opera en la frontera de la ciencia." />
-      <Breakthroughs items={W.breakthroughs.items} />
-      <p className="src-note up" style={st(2)}><b>Fuente:</b> {W.breakthroughs.source}</p>
-    </>
-  )
-}
-
-/* ============================== MODELOS ============================ */
-function ModelsSlide() {
-  return (
-    <>
-      <Head num="12" eyebrow="La frontera" title={W.models.title}
-        lead="No hay un único «mejor modelo»: GPT, Claude y Gemini lideran ejes distintos. La elección correcta depende de la tarea, no de la marca." />
-      <div className="up" style={st(1)}><Figure fig={W.models as Fig} height={400} /></div>
-    </>
-  )
-}
-
-/* ====================== IA GENERATIVA POBLACIÓN ==================== */
 function PopulationSlide() {
   return (
     <>
-      <Head num="13" eyebrow="Uso masivo" title={W.popUsage.title}
-        lead="ChatGPT abrió el mercado y aún lidera con ~900 M de usuarios semanales, pero Gemini y Claude crecen rápido. La adopción poblacional batió todos los récords históricos." />
+      <Head num="16" eyebrow="Uso masivo" title="La IA generativa más usada"
+        lead="La adopción no es uniforme. ChatGPT lidera el uso masivo, pero Gemini, Claude y otros modelos compiten por tareas específicas, ecosistemas y contextos profesionales." />
       <div className="up" style={st(1)}><Figure fig={W.popUsage as Fig} height={300} /></div>
     </>
   )
 }
 
-/* ============================ TIPOS DE PAGO ======================== */
 function PricingSlide() {
   return (
     <>
-      <Head num="14" eyebrow="Monetización" title={W.pricing.title} lead={W.pricing.note} />
+      <Head num="17" eyebrow="Costos" title="Cómo se paga por la IA y por qué importa"
+        lead="Para un usuario individual, el costo parece una suscripción. Para una empresa, el costo real está en tokens, seguridad, integración, soporte, datos y cambio organizacional." />
       <PricingTiers tiers={W.pricing.tiers} />
       <p className="src-note up" style={st(2)}><b>Fuente:</b> {W.pricing.source}</p>
     </>
   )
 }
 
-/* ============================== TABLERO =========================== */
 function ToolboardSlide() {
   return (
     <>
-      <Head num="15" eyebrow="Herramientas" title={W.toolboard.title} lead={W.toolboard.note} />
+      <Head num="18" eyebrow="Herramientas" title="Tablero de herramientas de IA por uso principal"
+        lead="No gana quien abre más apps. Gana quien entiende la tarea: crear, consultar, comparar, resumir, automatizar, programar o producir evidencia." />
       <ToolBoard cats={W.toolboard.cats} />
       <p className="src-note up" style={st(2)}><b>Fuente:</b> {W.toolboard.source}</p>
     </>
   )
 }
 
-/* ===================== PRODUCTIVIDAD PERSONAL ===================== */
 function ProductivityPersonalSlide() {
   return (
     <>
-      <Head num="16" eyebrow="Tu trabajo" title={W.productivityByArea.title}
-        lead="La IA no te quita el trabajo: cambia cómo trabajas. Quienes la usan hacen lo mismo en menos tiempo — y los principiantes son los que más ganan." />
-      <div className="up" style={st(1)}><Figure fig={W.productivityByArea as Fig} height={290} /></div>
-      <Plain text={W.productivityByArea.plain} />
+      <Head num="19" eyebrow="Productividad" title="Cuánto tiempo ahorra la IA"
+        lead="La productividad no aparece por usar un chat. Aparece cuando reduces fricción en tareas concretas: redactar, revisar, analizar, buscar, comparar o programar." />
+      <div className="slide-two up" style={st(1)}>
+        <Figure fig={W.productivityByArea as Fig} height={290} />
+        <Insights items={[
+          'Los principiantes suelen capturar más mejora inicial.',
+          'Los expertos capturan más valor cuando combinan criterio + iteración + validación.',
+          'La productividad debe medirse por tarea, no por sensación.',
+        ]} />
+      </div>
     </>
   )
 }
 
-/* ============================== EMPLEOS =========================== */
 function JobsSlide() {
   return (
     <>
-      <Head num="17" eyebrow="Tu trabajo" title={W.jobsBalance.title}
-        lead="La pregunta del millón. El Foro Económico Mundial proyecta más empleos creados que destruidos al 2030 — pero los nuevos piden otras habilidades." />
+      <Head num="20" eyebrow="Trabajo" title="¿La IA destruye empleos? Mejor pregunta: ¿qué tareas cambia?"
+        lead="El riesgo no es solo perder empleo. El riesgo inmediato es quedar fuera de los flujos donde la IA ya aumenta velocidad, criterio y calidad de salida." />
       <div className="slide-two up" style={st(1)}>
         <Figure fig={W.jobsBalance as Fig} height={300} />
         <Insights items={[
-          '<b>170 M</b> de empleos nuevos al 2030 (WEF).',
-          '<b>92 M</b> desplazados: el 22 % del empleo mundial se transforma.',
-          'Saldo neto: <b>+78 M</b>. No faltan empleos; faltan skills.',
-          '«La IA no te reemplaza: te reemplaza quien sepa usarla».',
+          '<b>170 M</b> empleos nuevos proyectados al 2030.',
+          '<b>92 M</b> empleos desplazados o transformados.',
+          'Saldo neto: <b>+78 M</b>. El cuello de botella son skills.',
+          'Para AEC: la IA transforma tareas informacionales antes que obra física.',
         ]} />
       </div>
-      <Plain text={W.jobsBalance.plain} i={2} />
     </>
   )
 }
 
-/* ============================ ANTHROPIC =========================== */
-function AnthropicSlide() {
-  const a = W.anthropic
-  return (
-    <>
-      <Head num="18" eyebrow="Adopción real (Anthropic)" title={a.title} lead={a.key} />
-      <div className="slide-two up" style={st(1)}>
-        <Figure fig={a.chart as Fig} height={300} />
-        <div className="grid stat-col">{a.stats.map((s: any, i: number) => <StatCard key={i} {...s} />)}</div>
-      </div>
-      <p className="src-note up" style={st(2)}><b>Fuente:</b> {a.source}</p>
-    </>
-  )
-}
-
-/* ============================ MERCADO IA ========================== */
 function MarketSlide() {
   return (
     <>
-      <Head num="19" eyebrow="Economía" title={W.market.title}
-        lead="Las estimaciones varían según la definición de mercado, pero todas apuntan en la misma dirección: la IA se multiplica ~10× en una década. Solo en 2025 se invirtieron US$581,7 B (+130 %)." />
-      <div className="up" style={st(1)}><Figure fig={W.market as Fig} height={340} /></div>
-    </>
-  )
-}
-
-/* ============================ DIFUSIÓN ============================ */
-function DiffusionSlide() {
-  const diffusion: Fig = {
-    id: 'world-diffusion', type: 'diffusion', status: 'verified',
-    title: 'Velocidad de adopción tecnológica (difusión acumulada)',
-    source: global.diffusion.source, data: global.diffusion,
-  }
-  return (
-    <>
-      <Head num="20" eyebrow="Velocidad" title="La IA se adopta ~10× más rápido que internet"
-        lead="La IA generativa entró más rápido que la electricidad, el teléfono o internet. Esa velocidad es justo lo que el sector AEC todavía no asimila." />
-      <div className="up" style={st(1)}><Figure fig={diffusion} height={360} /></div>
-    </>
-  )
-}
-
-/* ============================ BIG TECH CAPEX ====================== */
-function CapexSlide() {
-  return (
-    <>
-      <Head num="21" eyebrow="La carrera" title={W.capex.title}
-        lead="Los hiperescaladores libran la mayor batalla de capital de la historia tecnológica: ~US$665 B en 2026, casi todo en data centers y GPU para IA." />
-      <div className="up" style={st(1)}><Figure fig={W.capex as Fig} height={300} /></div>
-      <Plain text={W.capex.plain} />
-    </>
-  )
-}
-
-/* ========================= LEVANTAMIENTO CAPITAL ================== */
-function FundingSlide() {
-  return (
-    <>
-      <Head num="22" eyebrow="Capital privado" title={W.funding.title}
-        lead="Tres laboratorios frontera concentran cerca de un billón de dólares de valor privado. La IA se volvió un juego de escala donde solo unos pocos pueden competir." />
-      <div className="up" style={st(1)}><Figure fig={W.funding as Fig} height={300} /></div>
-    </>
-  )
-}
-
-/* ============================== NVIDIA ============================ */
-function NvidiaSlide() {
-  const n = W.nvidia
-  return (
-    <>
-      <Head num="23" eyebrow="El cuello de botella" title={n.title} lead={n.note} />
+      <Head num="21" eyebrow="Mercado" title="Tamaño del mercado de IA: una infraestructura económica nueva"
+        lead="Las estimaciones varían, pero todas apuntan a una multiplicación fuerte en la década. Para AEC, esto significa más herramientas, más automatización y más presión competitiva." />
       <div className="slide-two up" style={st(1)}>
-        <Figure fig={n.donut as Fig} height={300} />
-        <div className="grid stat-col">{n.stats.map((s: any, i: number) => <StatCard key={i} {...s} />)}</div>
+        <Figure fig={W.market as Fig} height={330} />
+        <Insights items={[
+          'No es solo software: incluye modelos, nube, chips, datos, agentes e integración.',
+          'El valor se moverá hacia quien convierta IA en procesos medibles.',
+          'La oportunidad AEC está en conectar IA con documentos, modelos, obra y decisiones.',
+        ]} />
       </div>
-      <p className="src-note up" style={st(2)}><b>Fuente:</b> {n.source}</p>
     </>
   )
 }
 
-/* ============================== REGIONES ========================== */
 function RegionsSlide() {
   return (
     <>
-      <Head num="24" eyebrow="Geografía del capital" title={W.regions.title}
-        lead="EE. UU. y China concentran la inversión. Latinoamérica capta una fracción mínima del flujo global: el riesgo no es solo llegar tarde, es llegar como consumidor y no como creador." />
-      <div className="up" style={st(1)}><Figure fig={W.regions as Fig} height={340} /></div>
+      <Head num="22" eyebrow="Geografía" title="Inversión por región: LATAM debe crear, no solo consumir"
+        lead="La inversión se concentra en EE. UU. y China. Para Latinoamérica, la estrategia no es competir en modelos frontera, sino construir adopción, datos, casos y capacidades." />
+      <div className="up" style={st(1)}><Figure fig={W.regions as Fig} height={220} /></div>
     </>
   )
 }
 
-/* =========================== AGENTES (lo que viene) ============== */
-function AgentsSlide() {
+function AgentsRiseSlide() {
   const a = W.agentsRise
   return (
     <>
-      <Head num="25" eyebrow="Lo que viene" title={a.title} lead={a.lead} />
+      <Head num="23" eyebrow="Lo que viene" title="Agentes: de responder a operar"
+        lead="El próximo salto no es una respuesta más bonita. Es un sistema que puede planificar, usar herramientas, consultar documentos, ejecutar pasos y pedir aprobación cuando corresponde." />
       <div className="slide-two up" style={st(1)}>
         <Figure fig={a.chart as Fig} height={300} />
         <div className="grid stat-col">{a.stats.map((s: any, i: number) => <StatCard key={i} {...s} />)}</div>
@@ -424,142 +519,50 @@ function AgentsSlide() {
   )
 }
 
-/* ============================ BRECHA AEC ========================== */
 function AecGapSlide() {
   return (
     <>
-      <Head num="26" eyebrow="El sector AEC" title={W.aecGap.title}
-        lead="Arquitectura e ingeniería son de las ocupaciones más expuestas del mundo a la IA. Pero la oficina técnica solo cubre el 25 % con IA y la obra física, menos del 1 %." />
+      <Head num="24" eyebrow="Sector AEC" title="Potencial alto, uso todavía bajo"
+        lead="Arquitectura e ingeniería son actividades altamente expuestas a IA. La brecha aparece cuando esa capacidad no se traduce en flujos de proyecto, obra, documentación y decisión." />
       <div className="up" style={st(1)}><Figure fig={W.aecGap as Fig} height={320} /></div>
     </>
   )
 }
 
-/* ========================== PRODUCTIVIDAD ======================== */
 function ProductivitySlide() {
   return (
     <>
-      <Head num="27" eyebrow="El premio económico" title="La IA puede casi cuadruplicar la productividad del sector"
-        lead="La construcción crece apenas 0,7 % al año en productividad. La IA podría sumarle +1,8 pp: no se automatiza un empleo, se automatizan tareas informacionales." />
+      <Head num="25" eyebrow="Construcción" title="Productividad anual comparada por sector"
+        lead="La construcción ha crecido lentamente en productividad. La IA no resuelve todo, pero sí puede atacar tareas informacionales que frenan coordinación, revisión, comunicación y control." />
       <div className="slide-two up" style={st(1)}>
         <Figure fig={W.productivity as Fig} height={300} />
         <Insights items={[
-          'Arq./Ing. son el 4º sector más expuesto del mundo a la IA: <b>84,8 %</b>.',
-          'La distancia entre el potencial y el uso real es la oportunidad del sector.',
-          'El impacto medible de IA en construcción saltó de <b>17 % a 38 %</b> en un año.',
+          'La oportunidad no está solo en automatizar obra física.',
+          'Está en mejorar decisiones antes de que el error llegue a campo.',
+          'Documentos, planos, actas, RFIs, presupuestos y fotos son materia prima de IA.',
         ]} />
       </div>
     </>
   )
 }
 
-/* =========================== ESTADO AEC ========================== */
-function AecStateSlide() {
-  const s = W.aecState
+function AecApplicationsSlide() {
+  const apps = [
+    { t: 'Diseño y alternativas', d: 'ideación, criterios, comparaciones, narrativa técnica' },
+    { t: 'Documentos y contratos', d: 'resumen, riesgos, matriz de obligaciones, consultas con fuente' },
+    { t: 'BIM + IA', d: 'revisión de información, estándares, extracción y asistencia contextual' },
+    { t: 'Obra y evidencia', d: 'actas, fotos, reportes, seguridad, progreso y trazabilidad' },
+    { t: 'Comercial y gestión', d: 'propuestas, CRM, seguimiento, automatizaciones y dashboards' },
+    { t: 'Aprendizaje verificable', d: 'cápsulas, práctica, evidencia, feedback y certificado' },
+  ]
   return (
     <>
-      <Head num="28" eyebrow="Madurez del sector" title={s.title}
-        lead="Donde el diseño se digitaliza (Design & Make), la IA ya es casi universal. En la obra, la mayoría aún no la implementa. El rezago es, a la vez, la mayor oportunidad." />
-      <div className="slide-two up" style={st(1)}>
-        <Figure fig={s.chart as Fig} height={300} />
-        <div className="grid stat-col">{s.stats.map((it: any, i: number) => <StatCard key={i} {...it} />)}</div>
-      </div>
-    </>
-  )
-}
-
-/* ===================== CRISIS LABORAL AEC (urgencia) ============= */
-function AecLaborSlide() {
-  const a = W.aecLabor
-  return (
-    <>
-      <Head num="29" eyebrow="El sector AEC" title={a.title} lead={a.lead} />
-      <div className="grid g2 keep stat-grid up" style={st(1)}>
-        {a.stats.map((s: any, i: number) => <StatCard key={i} {...s} />)}
-      </div>
-      <Plain text={a.note} />
-      <p className="src-note up" style={st(3)}><b>Fuente:</b> {a.source}</p>
-    </>
-  )
-}
-
-/* ====================== TECNOLOGÍAS EMERGENTES =================== */
-function EmergingSlide() {
-  return (
-    <>
-      <Head num="30" eyebrow="Stack del sector" title={W.emerging.title}
-        lead="El BIM y la nube ya son mayoritarios, pero la IA, la visión por computadora y los gemelos digitales recién despegan. Hay base instalada para construir encima." />
-      <div className="up" style={st(1)}><Figure fig={W.emerging as Fig} height={340} /></div>
-    </>
-  )
-}
-
-/* ============================== DATOS ============================ */
-function DataSlide() {
-  return (
-    <>
-      <Head num="31" eyebrow="El prerrequisito olvidado" title="Sin datos no hay IA: el cuello de botella del AEC"
-        lead="La construcción produce planos, actas, RFIs, fotos, presupuestos y modelos cada día. Casi nada se reutiliza. La materia prima de la IA se tira a la basura." />
-      <div className="slide-two up" style={st(1)}>
-        <Figure fig={W.dataBottleneck as Fig} height={300} />
-        <Insights items={[
-          'El <b>96 %</b> de la data de ingeniería y construcción nunca se usa (FMI / Autodesk).',
-          'La mala gestión de datos costó al sector <b>US$1,84 billones</b> en 2020.',
-          'La digitalización y el BIM Nivel 2+ son el piso mínimo para escalar IA.',
-          '«En obra, el dato más caro es el que ya se produjo y nadie convirtió en decisión».',
-        ]} />
-      </div>
-    </>
-  )
-}
-
-/* ============================== SKILLS =========================== */
-function SkillsSlide() {
-  return (
-    <>
-      <Head num="32" eyebrow="Talento" title={W.skills.title}
-        lead="El World Economic Forum proyecta a «IA y big data» como la habilidad de mayor crecimiento. El salto no es saber prompts: es pensar con datos, criterio y herramientas de IA." />
-      <div className="up" style={st(1)}><Figure fig={W.skills as Fig} height={340} /></div>
-    </>
-  )
-}
-
-/* ============================== BARRERAS ========================= */
-const BARRIERS: Fig = {
-  id: 'ai-barriers', type: 'bars', status: 'mixed',
-  title: 'Lo que frena la adopción de IA (más allá de la obra)',
-  source: 'Síntesis de barreras reportadas — McKinsey State of AI 2025 · RICS 2025.',
-  note: 'Importancia relativa. El acceso al modelo ya no es el problema: lo es el criterio, los datos y el riesgo.',
-  data: {
-    vmax: 60, unit: '%',
-    items: [
-      { label: 'Falta de casos de uso / estrategia clara', value: 52, from: 'red', to: 'orange' },
-      { label: 'Brecha de talento y skills', value: 46, from: 'orange', to: 'amber' },
-      { label: 'Calidad y disponibilidad de datos', value: 43, from: 'indigo', to: 'purple' },
-      { label: 'Riesgo, gobernanza y seguridad', value: 38, from: 'purple', to: 'indigo' },
-      { label: 'Costo / ROI incierto', value: 33, from: 'blue', to: 'indigo' },
-    ],
-  },
-}
-function BarriersSlide() {
-  return (
-    <>
-      <Head num="33" eyebrow="El freno" title="La barrera principal no es la tecnología: es el criterio"
-        lead="Acceder a modelos potentes ya no es difícil. Lo difícil es definir el problema, dar contexto, validar, proteger los datos y convertir el resultado en proceso." />
-      <div className="up" style={st(1)}><Figure fig={BARRIERS} height={300} /></div>
-    </>
-  )
-}
-
-/* ============================ CONCLUSIONES ======================= */
-function ConclusionsSlide() {
-  return (
-    <>
-      <Head num="34" eyebrow="Qué hacer" title="El futuro del AEC es humano + trabajador digital"
-        lead="La IA no reemplaza al profesional: lo reemplaza quien sepa usarla. Cada actor del ecosistema tiene una jugada concreta para empezar ya." />
-      <div className="grid g2 acts up" style={st(1)}>
-        {W.actions.map((a: any) => (
-          <div key={a.t} className="panel act" data-accent={a.ac}>
+      <Head num="26" eyebrow="Aplicaciones" title="Dónde aplicar IA en AEC sin humo"
+        lead="La primera implementación debe empezar donde hay información repetida, decisiones frecuentes y evidencia verificable." />
+      <div className="apps-grid up" style={st(1)}>
+        {apps.map((a, i) => (
+          <div className="app-card" key={a.t} style={st(i + 1)}>
+            <span className="app-num">{String(i + 1).padStart(2, '0')}</span>
             <h3>{a.t}</h3>
             <p>{a.d}</p>
           </div>
@@ -569,63 +572,135 @@ function ConclusionsSlide() {
   )
 }
 
-/* ================= PRÓXIMA FASE — investigación propia (separada) === */
-const STEPS = [
-  { n: '1', t: 'Capa 1 — Benchmark global', d: 'Lo que acabas de ver: revisión de fuentes 2024–2026 (McKinsey, Anthropic, Stanford HAI, WEF, Autodesk, RICS).' },
-  { n: '2', t: 'Capa 2 — Encuesta +1.000', d: 'Muestra LATAM por cuotas. Se pregunta por TAREAS antes que por herramientas (método Anthropic Economic Index).' },
-  { n: '3', t: 'Contraste y síntesis', d: '«El mundo dice X · el AEC de LATAM dice Y · la brecha es Z». Índices de madurez y brecha potencial–uso.' },
-]
-function NextPhaseSlide() {
-  const m = survey.method
+function DataSlide() {
   return (
     <>
-      <Head num="35" eyebrow="Lo que viene · nuestra investigación"
-        title={<>Hasta aquí, el estado <span className="green-ink">real y verificado</span>. Ahora lo medimos en LATAM</>}
-        lead="Todo lo anterior son datos globales con fuente pública. La siguiente fase es investigación primaria propia: una encuesta y focus group con +1.000 profesionales AEC de Latinoamérica." />
-      <div className="next-phase up" style={st(1)}>
-        <span className="next-tag">Próxima fase — focus group + encuesta +1.000 (dato primario, aún no recolectado)</span>
-        <div className="next-grid">
-          {STEPS.map((s) => (
-            <div className="next-step" key={s.n}>
-              <span className="ns-n">{s.n}</span>
-              <span className="ns-t">{s.t}</span>
-              <span className="ns-d">{s.d}</span>
-            </div>
-          ))}
-        </div>
-        <p className="next-foot"><b>Ficha técnica:</b> {m.population} · {m.sampling} · meta {m.target} · {m.approach} · {m.field}.</p>
+      <Head num="27" eyebrow="Datos" title="Sin datos no hay IA: el cuello de botella del AEC"
+        lead="La construcción produce planos, actas, RFIs, fotos, presupuestos y modelos cada día. El problema es que gran parte no se reutiliza como insumo para decidir." />
+      <div className="slide-two up" style={st(1)}>
+        <Figure fig={W.dataBottleneck as Fig} height={300} />
+        <Insights items={[
+          'El dato útil tiene dueño, formato, fecha, fuente y propósito.',
+          'RAG funciona mejor cuando los documentos están limpios y segmentados.',
+          'La seguridad de datos debe definirse antes de subir información sensible.',
+          'La IA escala cuando el dato deja evidencia y no solo respuestas sueltas.',
+        ]} />
       </div>
     </>
   )
 }
 
-/* =============================== CIERRE ========================== */
+function SkillsSlide() {
+  return (
+    <>
+      <Head num="28" eyebrow="Talento" title="Skills clave: hacia el profesional AI-first"
+        lead="AI-first no significa reemplazar criterio humano. Significa diseñar el trabajo considerando IA desde el inicio: datos, prompts, fuentes, validación y automatización." />
+      <div className="slide-two up" style={st(1)}>
+        <Figure fig={W.skills as Fig} height={330} />
+        <div className="skill-loop">
+          <span>Problema</span><b>→</b><span>Datos</span><b>→</b><span>IA</span><b>→</b><span>Validación</span><b>→</b><span>Evidencia</span>
+        </div>
+      </div>
+    </>
+  )
+}
+
+const BARRIERS: Fig = {
+  id: 'ai-barriers', type: 'bars', status: 'mixed',
+  title: 'Lo que frena la adopción de IA',
+  source: 'Síntesis de barreras reportadas - McKinsey State of AI 2025 · RICS 2025.',
+  note: 'El acceso al modelo ya no es el problema principal: lo son criterio, datos, confianza, seguridad y continuidad.',
+  data: {
+    vmax: 60, unit: '%',
+    items: [
+      { label: 'Falta de casos de uso claros', value: 52, from: 'red', to: 'orange' },
+      { label: 'Brecha de talento y skills', value: 46, from: 'orange', to: 'amber' },
+      { label: 'Datos desordenados o inaccesibles', value: 43, from: 'indigo', to: 'purple' },
+      { label: 'Seguridad, privacidad y gobernanza', value: 38, from: 'purple', to: 'indigo' },
+      { label: 'ROI incierto o difícil de medir', value: 33, from: 'blue', to: 'indigo' },
+    ],
+  },
+}
+
+function BarriersSlide() {
+  return (
+    <>
+      <Head num="29" eyebrow="Barreras" title="La barrera principal no es la tecnología: es el criterio"
+        lead="Acceder a modelos potentes ya no es difícil. Lo difícil es definir el problema, dar contexto, validar, proteger datos y convertir la salida en proceso." />
+      <div className="up" style={st(1)}><Figure fig={BARRIERS} height={270} /></div>
+    </>
+  )
+}
+
+function RadarAecodeSlide() {
+  return (
+    <>
+      <Head num="30" eyebrow="Investigación AECODE" title="Radar AECODE 2026: adopción, barreras y oportunidades"
+        lead="El reto de 3 días puede generar un radar exploratorio de adopción IA en una audiencia AEC interesada en IA. No debe presentarse como diagnóstico representativo de todo LATAM." />
+      <div className="radar-plan up" style={st(1)}>
+        <div className="radar-card main">
+          <span className="radar-badge">Muestra autoseleccionada</span>
+          <h3>+500 participantes AEC</h3>
+          <p>Personas que deciden asistir a un reto gratuito de IA. Sirve para detectar señales, barreras, intención de continuidad y oportunidades B2B.</p>
+        </div>
+        {['Madurez IA', 'Uso actual', 'Tareas AEC', 'Barreras', 'Seguridad', 'Productividad', 'Continuidad', 'Señales B2B'].map((t, i) => (
+          <div className="radar-card" key={t} style={st(i + 1)}>{t}</div>
+        ))}
+      </div>
+    </>
+  )
+}
+
+function ActionSlide() {
+  const actions = [
+    { t: 'Aprender fundamentos', d: 'tokens, contexto, prompts, alucinaciones, RAG, agentes' },
+    { t: 'Practicar con evidencia', d: 'one page, matriz, asistente, workflow o dashboard' },
+    { t: 'Medir adopción', d: 'uso, barreras, tareas, confianza, seguridad y continuidad' },
+    { t: 'Escalar a Summit', d: 'casos, sponsors, comunidad y programas de AECODE' },
+  ]
+  return (
+    <>
+      <Head num="31" eyebrow="Ruta de acción" title="Del aprendizaje al sistema"
+        lead="La masterclass debe cerrar con un mapa simple: aprender, practicar, evidenciar, medir y continuar hacia el AI Construction Summit." />
+      <div className="action-lane up" style={st(1)}>
+        {actions.map((a, i) => (
+          <div className="action-step" key={a.t} style={st(i + 1)}>
+            <span>{String(i + 1).padStart(2, '0')}</span>
+            <h3>{a.t}</h3>
+            <p>{a.d}</p>
+          </div>
+        ))}
+      </div>
+    </>
+  )
+}
+
 function ClosingSlide() {
   return (
     <div className="closing">
-      <p className="closing-eyebrow up" style={st(0)}>{global.meta.event}</p>
-      <p className="bigquote-text up" style={st(1)}>
-        «No gana quien abre ChatGPT.{' '}
-        <span className="hl">Gana quien convierte la IA en un sistema de trabajo».</span>
+      <img className="closing-logo up" style={st(0)} src={`${import.meta.env.BASE_URL}assets/aecode-logo-principal-fondo-blanco.png`} alt="AECODE" />
+      <p className="closing-eyebrow up" style={st(1)}>AI Construction Summit · Reto IA 3 Días</p>
+      <p className="bigquote-text up" style={st(2)}>
+        No gana quien abre ChatGPT. <span className="hl">Gana quien convierte la IA en un sistema de trabajo.</span>
       </p>
-      <div className="closing-cta up" style={st(2)}>
-        <a className="btn btn-cta" href={PDF} target="_blank" rel="noopener" download><span aria-hidden="true">↓</span> Descargar informe (PDF)</a>
+      <div className="closing-cta up" style={st(3)}>
+        <a className="btn btn-cta" href={PDF} target="_blank" rel="noopener" download><span aria-hidden="true">↓</span> Descargar informe</a>
+        <a className="btn" href="https://aecode.ai/reto-ia" target="_blank" rel="noopener">Reto IA 3 Días</a>
         <a className="btn" href="mailto:apalpan@genplusdesign.com">apalpan@genplusdesign.com</a>
       </div>
-      <div className="closing-brand up" style={st(3)}>GEN<span className="plus">+</span> · AECODE</div>
+      <div className="closing-brand up" style={st(4)}>AECODE · GEN+</div>
     </div>
   )
 }
 
-/* ============================ REFERENCIAS ======================= */
 function ReferencesSlide() {
   return (
     <>
-      <Head num="36" eyebrow="Anexo" title="Referencias"
-        lead="Todas las fuentes del benchmark global y sectorial. Los datos numéricos viven en archivos JSON auditables dentro del repositorio." />
+      <Head num="32" eyebrow="Anexo" title="Referencias"
+        lead="Fuentes principales usadas para construir la masterclass. Los datos de visualización viven en JSON auditables dentro del repositorio." />
       <div className="refs-wrap up" style={st(1)}>
         <ol className="refs">
-          {(sources as any[]).map((s) => (
+          {(sources as any[]).slice(0, 12).map((s) => (
             <li key={s.id}>
               <span><span className="ref-org">{s.org}</span>. <span className="ref-title">{s.title}</span></span>
               <span className="ref-meta">{s.type} · {s.year} {s.url && <a href={s.url} target="_blank" rel="noopener noreferrer">↗</a>}</span>
@@ -637,62 +712,41 @@ function ReferencesSlide() {
   )
 }
 
-/* ============================ ORDEN DEL DECK ===================== */
 export const slides: SlideDef[] = [
   { id: 'cover', num: '', title: 'Portada', node: <Cover /> },
-  /* Acto I — La velocidad */
-  { id: 'paradoja', num: '00', title: 'La paradoja del gigante dormido', node: <ParadoxSlide /> },
-  { id: 'tesis', num: '·', title: 'La tesis', node: <ThesisSlide /> },
-  { id: 'adopcion', num: '01', title: 'La adopción más rápida de la historia', node: <AdoptionSpeedSlide /> },
-  { id: 'frontera', num: '02', title: 'La frontera en vivo: Claude Fable 5', node: <FrontierSlide /> },
+  { id: 'paradoja-aec', num: '00', title: 'La paradoja del AEC', node: <ParadoxSlide /> },
+  { id: 'idea-central', num: '·', title: 'Idea central', node: <CoreIdeaSlide /> },
+  { id: 'adopcion', num: '01', title: 'Adopción más rápida', node: <AdoptionSpeedSlide /> },
+  { id: 'claude-fable', num: '02', title: 'Claude Fable 5', node: <FrontierSlide /> },
   { id: 'historia', num: '03', title: 'Historia de la IA', node: <HistorySlide /> },
-  /* ░░ Cápsula · Fundamentos de IA en simple — módulo didáctico interactivo ░░ */
-  { id: 'cap-intro', num: '✦', title: 'Cápsula · Fundamentos de IA', node: <CapIntro /> },
-  { id: 'cap-cimientos', num: 'F1', title: 'Los cimientos: IA · ML · DL · Modelo', node: <CapCimientos /> },
-  { id: 'cap-lenguaje', num: 'F2', title: 'Cómo hablan los modelos: LLM · Prompt · Contexto', node: <CapLenguaje /> },
-  { id: 'cap-tokens', num: 'F3', title: 'Tokens y ventana de contexto', node: <CapTokens /> },
-  { id: 'cap-hoy', num: 'F4', title: 'Lo que pueden hacer hoy', node: <CapHoy /> },
-  { id: 'cap-expertos', num: 'F5', title: 'Expertos en lo tuyo: fine-tuning vs. RAG', node: <CapExpertos /> },
-  { id: 'cap-colaborador', num: 'F6', title: 'De herramienta a colaborador: agentes', node: <CapColaborador /> },
-  { id: 'cap-importa', num: '✦', title: 'Cápsula · Lo que de verdad importa', node: <CapImporta /> },
-  /* Acto II — Cómo funciona */
-  { id: 'genai', num: '04', title: 'Cómo funciona la IA generativa', node: <GenAISlide /> },
-  { id: 'conceptos', num: '05', title: 'Chatbot · Asistente · Agente · Workflow', node: <ConceptsSlide /> },
-  { id: 'computo', num: '06', title: 'Crecimiento exponencial del cómputo', node: <ComputeSlide /> },
-  { id: 'singularidad', num: '07', title: 'El debate de la singularidad', node: <SingularitySlide /> },
-  /* Acto III — Qué puede hacer */
-  { id: 'estado', num: '08', title: 'Estado de la IA en 2025', node: <StateSlide /> },
-  { id: 'benchmarks', num: '09', title: 'Benchmarks: la IA alcanza al humano', node: <BenchmarksSlide /> },
-  { id: 'hle', num: '10', title: 'El examen más difícil del mundo', node: <HleSlide /> },
-  { id: 'breakthroughs', num: '11', title: 'Ya no es teoría: hitos 2025–2026', node: <BreakthroughsSlide /> },
-  { id: 'modelos', num: '12', title: 'La batalla de los modelos frontera', node: <ModelsSlide /> },
-  /* Acto IV — Cómo se usa / trabajo */
-  { id: 'poblacion', num: '13', title: 'La IA generativa más usada', node: <PopulationSlide /> },
-  { id: 'pago', num: '14', title: 'Cómo se paga por la IA', node: <PricingSlide /> },
-  { id: 'tablero', num: '15', title: 'Tablero de herramientas de IA', node: <ToolboardSlide /> },
-  { id: 'productividad-personal', num: '16', title: 'Cuánto tiempo te ahorra la IA', node: <ProductivityPersonalSlide /> },
-  { id: 'empleos', num: '17', title: '¿La IA destruye empleos?', node: <JobsSlide /> },
-  { id: 'anthropic', num: '18', title: 'Adopción real (Anthropic)', node: <AnthropicSlide /> },
-  /* Acto V — La economía */
-  { id: 'mercado', num: '19', title: 'Tamaño del mercado de la IA', node: <MarketSlide /> },
-  { id: 'difusion', num: '20', title: 'Velocidad de adopción ~10×', node: <DiffusionSlide /> },
-  { id: 'capex', num: '21', title: 'Capex de las big tech', node: <CapexSlide /> },
-  { id: 'capital', num: '22', title: 'Levantamiento de capital', node: <FundingSlide /> },
-  { id: 'nvidia', num: '23', title: 'El punto clave: NVIDIA', node: <NvidiaSlide /> },
-  { id: 'regiones', num: '24', title: 'Inversión por región', node: <RegionsSlide /> },
-  { id: 'agentes', num: '25', title: 'Lo que viene: los agentes', node: <AgentsSlide /> },
-  /* Acto VI — La brecha AEC */
-  { id: 'brecha-aec', num: '26', title: 'La paradoja AEC: potencial vs. uso', node: <AecGapSlide /> },
-  { id: 'productividad', num: '27', title: 'Productividad en construcción', node: <ProductivitySlide /> },
-  { id: 'estado-aec', num: '28', title: 'Estado y madurez del AEC', node: <AecStateSlide /> },
-  { id: 'aec-labor', num: '29', title: 'Por qué la IA en obra es urgente', node: <AecLaborSlide /> },
-  { id: 'emergentes', num: '30', title: 'Tecnologías emergentes en construcción', node: <EmergingSlide /> },
-  { id: 'datos', num: '31', title: 'Datos: el cuello de botella', node: <DataSlide /> },
-  { id: 'skills', num: '32', title: 'Skills clave: hacia el AI-first', node: <SkillsSlide /> },
-  /* Acto VII — Qué hacer + separación */
-  { id: 'barreras', num: '33', title: 'La barrera principal', node: <BarriersSlide /> },
-  { id: 'conclusiones', num: '34', title: 'Conclusiones y ruta de acción', node: <ConclusionsSlide /> },
-  { id: 'proxima-fase', num: '35', title: 'Próxima fase: investigación +1.000 AEC LATAM', node: <NextPhaseSlide /> },
+  { id: 'fundamentos', num: '04', title: 'Conceptos clave de IA', node: <FoundationsSlide /> },
+  { id: 'lenguaje', num: '05', title: 'LLM · Prompt · Contexto', node: <LanguageSlide /> },
+  { id: 'tokens', num: '06', title: 'Tokens y contexto', node: <TokensSlide /> },
+  { id: 'genai', num: '07', title: 'Cómo funciona la IA generativa', node: <GenAISlide /> },
+  { id: 'tipos-ia', num: '08', title: 'Generativa · Predictiva · Agéntica', node: <PredictiveVsGenerativeSlide /> },
+  { id: 'rag-fine-tuning', num: '09', title: 'Fine-tuning vs RAG', node: <RagFineTuningSlide /> },
+  { id: 'agentes-concepto', num: '10', title: 'Asistente · Agente · Workflow', node: <AgentsConceptSlide /> },
+  { id: 'computo', num: '11', title: 'Cómputo y capacidad', node: <ComputeSlide /> },
+  { id: 'singularidad', num: '12', title: 'Singularidad y capacidades', node: <SingularitySlide /> },
+  { id: 'estado', num: '13', title: 'Estado de la IA', node: <StateSlide /> },
+  { id: 'benchmarks', num: '14', title: 'Benchmarks', node: <BenchmarksSlide /> },
+  { id: 'modelos-frontera', num: '15', title: 'Modelos frontera', node: <FrontierBenchmarksSlide /> },
+  { id: 'uso-masivo', num: '16', title: 'IA generativa más usada', node: <PopulationSlide /> },
+  { id: 'costos', num: '17', title: 'Costos de IA', node: <PricingSlide /> },
+  { id: 'herramientas', num: '18', title: 'Tablero de herramientas', node: <ToolboardSlide /> },
+  { id: 'productividad-personal', num: '19', title: 'Ahorro de tiempo', node: <ProductivityPersonalSlide /> },
+  { id: 'empleos', num: '20', title: 'Empleos y tareas', node: <JobsSlide /> },
+  { id: 'mercado', num: '21', title: 'Mercado de IA', node: <MarketSlide /> },
+  { id: 'regiones', num: '22', title: 'Inversión por región', node: <RegionsSlide /> },
+  { id: 'agentes', num: '23', title: 'Lo que viene: agentes', node: <AgentsRiseSlide /> },
+  { id: 'brecha-aec', num: '24', title: 'Brecha AEC', node: <AecGapSlide /> },
+  { id: 'productividad-aec', num: '25', title: 'Productividad en construcción', node: <ProductivitySlide /> },
+  { id: 'aplicaciones-aec', num: '26', title: 'Aplicaciones AEC', node: <AecApplicationsSlide /> },
+  { id: 'datos', num: '27', title: 'Datos: cuello de botella', node: <DataSlide /> },
+  { id: 'skills', num: '28', title: 'Skills AI-first', node: <SkillsSlide /> },
+  { id: 'barreras', num: '29', title: 'Barreras de adopción', node: <BarriersSlide /> },
+  { id: 'radar-aecode', num: '30', title: 'Radar AECODE 2026', node: <RadarAecodeSlide /> },
+  { id: 'accion', num: '31', title: 'Ruta de acción', node: <ActionSlide /> },
   { id: 'cierre', num: '', title: 'Cierre', node: <ClosingSlide /> },
-  { id: 'referencias', num: '36', title: 'Referencias', node: <ReferencesSlide /> },
+  { id: 'referencias', num: '32', title: 'Referencias', node: <ReferencesSlide /> },
 ]

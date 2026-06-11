@@ -4,30 +4,30 @@ import type { EChartsOption } from 'echarts'
 /** Paleta de datos — ESCALA DE GRISES + VERDE (concreta para canvas, alineada
  *  con los tokens --d-* OKLCH). El verde es el acento; el resto, grafito/gris. */
 export const PALETTE: Record<string, string> = {
-  green: '#1f8a5b',
-  teal: '#3fa877',
-  blue: '#39423e',
-  indigo: '#5b655f',
-  purple: '#828c86',
-  orange: '#9aa39e',
-  amber: '#bcc3be',
-  pink: '#6e7873',
-  red: '#1c211f',
+  green: '#18a86b',
+  teal: '#13b5b1',
+  blue: '#2657ff',
+  indigo: '#11235f',
+  purple: '#7157ff',
+  orange: '#ff9f2f',
+  amber: '#ffd166',
+  pink: '#ec4ea3',
+  red: '#e5484d',
 }
 
 /** Acento verde de marca + helpers de transparencia. */
-const GREEN = '#1f8a5b'
-const ga = (a: number) => `rgba(31,138,91,${a})`
+const GREEN = '#2657ff'
+const ga = (a: number) => `rgba(38,87,255,${a})`
 /** Rampa verde (oscuro→claro) para treemap/funnel/heatmap monocromos. */
-const GREEN_RAMP = ['#0f5236', '#16633f', '#1f8a5b', '#2e9e6b', '#46b07e', '#62c096', '#86d1b1', '#aee0cb']
+const GREEN_RAMP = ['#0b1f6f', '#1636a7', '#2657ff', '#4b73ff', '#6f8fff', '#93aaff', '#bac7ff', '#dfe6ff']
 
 export interface ThemeColors {
   ink: string; muted: string; grid: string; axis: string; bg: string; tooltipBg: string; border: string
 }
 export function themeColors(isDark: boolean): ThemeColors {
   return isDark
-    ? { ink: '#eaefec', muted: '#9aa39e', grid: 'rgba(255,255,255,0.08)', axis: 'rgba(255,255,255,0.14)', bg: '#1b211e', tooltipBg: 'rgba(26,32,29,0.95)', border: 'rgba(255,255,255,0.12)' }
-    : { ink: '#26302b', muted: '#5b655f', grid: 'rgba(20,40,30,0.07)', axis: 'rgba(20,40,30,0.16)', bg: '#ffffff', tooltipBg: 'rgba(255,255,255,0.97)', border: 'rgba(20,40,30,0.12)' }
+    ? { ink: '#f5f8ff', muted: '#9ba8bc', grid: 'rgba(255,255,255,0.08)', axis: 'rgba(255,255,255,0.14)', bg: '#071021', tooltipBg: 'rgba(7,16,33,0.95)', border: 'rgba(255,255,255,0.12)' }
+    : { ink: '#071633', muted: '#68758d', grid: 'rgba(26,55,120,0.08)', axis: 'rgba(26,55,120,0.16)', bg: '#ffffff', tooltipBg: 'rgba(255,255,255,0.97)', border: 'rgba(26,55,120,0.12)' }
 }
 
 const col = (k: string) => PALETTE[k] || k
@@ -41,7 +41,7 @@ function grad(from: string, to: string, dir: 'h' | 'v' = 'h') {
 /** Etiqueta blanca con halo, legible sobre teselas claras u oscuras. */
 const haloLabel = (size: number) => ({
   color: '#fff', fontSize: size, fontWeight: 600,
-  fontFamily: 'Space Grotesk Variable, sans-serif',
+  fontFamily: 'Plus Jakarta Sans Variable, sans-serif',
   textBorderColor: 'rgba(12,24,18,0.45)', textBorderWidth: 2.5,
 })
 
@@ -56,10 +56,10 @@ export function buildOption(fig: Figure, isDark: boolean, reduce: boolean): ECha
     animation: !reduce,
     animationDuration: 780,
     animationEasing: 'cubicOut',
-    textStyle: { fontFamily: 'Inter Variable, Inter, system-ui, sans-serif', color: C.ink },
+    textStyle: { fontFamily: 'Plus Jakarta Sans Variable, Inter, system-ui, sans-serif', color: C.ink },
     tooltip: {
       backgroundColor: C.tooltipBg, borderColor: C.border, borderWidth: 1,
-      textStyle: { color: C.ink, fontSize: 12, fontFamily: 'Inter Variable, Inter, sans-serif' },
+      textStyle: { color: C.ink, fontSize: 12, fontFamily: 'Plus Jakarta Sans Variable, Inter, sans-serif' },
       extraCssText: 'border-radius:12px;box-shadow:0 14px 34px -18px rgba(0,0,0,.35);backdrop-filter:blur(8px);padding:8px 12px;',
     },
   }
@@ -258,8 +258,8 @@ export function buildOption(fig: Figure, isDark: boolean, reduce: boolean): ECha
           progress: { show: true, width: 16, roundCap: true, itemStyle: { color: grad('green', 'teal', 'h') } },
           axisLine: { lineStyle: { width: 16, color: [[1, C.grid]] } },
           pointer: { show: false }, axisTick: { show: false }, splitLine: { show: false }, axisLabel: { show: false }, anchor: { show: false },
-          title: { show: true, offsetCenter: [0, '26%'], color: C.muted, fontSize: 12, fontFamily: 'Inter Variable, sans-serif' },
-          detail: { valueAnimation: !reduce, offsetCenter: [0, '-4%'], fontFamily: 'Space Grotesk Variable, sans-serif', fontSize: 42, fontWeight: 700, color: C.ink, formatter: '{value}%' },
+          title: { show: true, offsetCenter: [0, '26%'], color: C.muted, fontSize: 12, fontFamily: 'Plus Jakarta Sans Variable, sans-serif' },
+          detail: { valueAnimation: !reduce, offsetCenter: [0, '-4%'], fontFamily: 'Plus Jakarta Sans Variable, sans-serif', fontSize: 42, fontWeight: 700, color: C.ink, formatter: '{value}%' },
           data: [{ value: d.value, name: d.label }],
         }],
       }
@@ -270,8 +270,8 @@ export function buildOption(fig: Figure, isDark: boolean, reduce: boolean): ECha
         ...base,
         tooltip: { ...base.tooltip, trigger: 'item', formatter: (p: any) => `${p.name}<br/><b>${p.value}%</b>` },
         graphic: [
-          { type: 'text', left: 'center', top: '40%', style: { text: `${d.value}%`, fontFamily: 'Space Grotesk Variable, sans-serif', fontSize: 40, fontWeight: 700, fill: C.ink } },
-          { type: 'text', left: 'center', top: '58%', style: { text: d.label, fontFamily: 'Inter Variable, sans-serif', fontSize: 11, fill: C.muted, textAlign: 'center' } },
+          { type: 'text', left: 'center', top: '40%', style: { text: `${d.value}%`, fontFamily: 'Plus Jakarta Sans Variable, sans-serif', fontSize: 40, fontWeight: 700, fill: C.ink } },
+          { type: 'text', left: 'center', top: '58%', style: { text: d.label, fontFamily: 'Plus Jakarta Sans Variable, sans-serif', fontSize: 11, fill: C.muted, textAlign: 'center' } },
         ],
         series: [{
           type: 'pie', radius: ['60%', '84%'], center: ['50%', '50%'], label: { show: false }, labelLine: { show: false },
@@ -315,7 +315,7 @@ export function buildOption(fig: Figure, isDark: boolean, reduce: boolean): ECha
         radar: {
           center: ['50%', '54%'], radius: '68%',
           indicator: d.indicators,
-          axisName: { color: C.ink, fontSize: 11, fontFamily: 'Space Grotesk Variable, sans-serif' },
+          axisName: { color: C.ink, fontSize: 11, fontFamily: 'Plus Jakarta Sans Variable, sans-serif' },
           splitLine: { lineStyle: { color: C.grid } },
           splitArea: { areaStyle: { color: [isDark ? 'rgba(31,138,91,0.04)' : 'rgba(31,138,91,0.05)', 'transparent'] } },
           axisLine: { lineStyle: { color: C.axis } },
@@ -395,7 +395,7 @@ export function buildOption(fig: Figure, isDark: boolean, reduce: boolean): ECha
         tooltip: { ...base.tooltip, trigger: 'item' },
         radar: {
           center: ['50%', '56%'], radius: '64%', indicator: d.indicators,
-          axisName: { color: C.ink, fontSize: 10.5, fontFamily: 'Space Grotesk Variable, sans-serif' },
+          axisName: { color: C.ink, fontSize: 10.5, fontFamily: 'Plus Jakarta Sans Variable, sans-serif' },
           splitLine: { lineStyle: { color: C.grid } },
           splitArea: { areaStyle: { color: [isDark ? 'rgba(255,255,255,0.02)' : 'rgba(20,40,30,0.025)', 'transparent'] } },
           axisLine: { lineStyle: { color: C.axis } },

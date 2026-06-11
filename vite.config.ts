@@ -1,9 +1,9 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Base path for GitHub Pages project site: https://apalpan.github.io/state-of-ai-aec/
+// Base path for GitHub Pages project site.
 export default defineConfig({
-  base: '/state-of-ai-aec/',
+  base: '/state-ai-aec-aecode-light/',
   plugins: [react()],
   build: {
     outDir: 'dist',

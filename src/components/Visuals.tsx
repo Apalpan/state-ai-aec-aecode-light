@@ -2,7 +2,6 @@ import type { CSSProperties } from 'react'
 
 const st = (i: number): CSSProperties => ({ ['--i' as any]: i })
 
-/* ----------------------------- TIMELINE ------------------------------- */
 export function Timeline({ events }: { events: { year: string; t: string; d: string }[] }) {
   return (
     <div className="timeline up" style={st(1)}>
@@ -19,9 +18,10 @@ export function Timeline({ events }: { events: { year: string; t: string; d: str
   )
 }
 
-/* --------------------- PROCESO IA GENERATIVA + TOKENS ----------------- */
 export function GenAIProcess({ steps, tokens, note }: {
-  steps: { n: string; t: string; d: string }[]; tokens: string[]; note: string
+  steps: { n: string; t: string; d: string }[]
+  tokens: string[]
+  note: string
 }) {
   return (
     <div className="genai">
@@ -46,7 +46,6 @@ export function GenAIProcess({ steps, tokens, note }: {
   )
 }
 
-/* ------------------------- ESCALERA DE CONCEPTOS ---------------------- */
 export function ConceptLadder({ items }: { items: { k: string; does: string; risk: string; lvl: number }[] }) {
   return (
     <div className="ladder up" style={st(1)}>
@@ -64,7 +63,6 @@ export function ConceptLadder({ items }: { items: { k: string; does: string; ris
   )
 }
 
-/* ----------------------------- TABLERO TOOLS -------------------------- */
 export function ToolBoard({ cats }: { cats: { cat: string; tools: string[] }[] }) {
   return (
     <div className="toolboard up" style={st(1)}>
@@ -80,25 +78,6 @@ export function ToolBoard({ cats }: { cats: { cat: string; tools: string[] }[] }
   )
 }
 
-/* --------------------------- BREAKTHROUGHS --------------------------- */
-export function Breakthroughs({ items }: {
-  items: { icon: string; t: string; d: string; src: string }[]
-}) {
-  return (
-    <div className="breaks up" style={st(1)}>
-      {items.map((it, i) => (
-        <div className="break" key={i} style={st(i + 1)}>
-          <span className="break-n" aria-hidden="true">{it.icon}</span>
-          <span className="break-t">{it.t}</span>
-          <span className="break-d">{it.d}</span>
-          <span className="break-src">{it.src}</span>
-        </div>
-      ))}
-    </div>
-  )
-}
-
-/* ----------------------------- PLANES DE PAGO ------------------------- */
 export function PricingTiers({ tiers }: {
   tiers: { name: string; price: string; who: string; share: number; feat: string; accent: string }[]
 }) {
@@ -115,6 +94,23 @@ export function PricingTiers({ tiers }: {
             <span className="ts-track"><span className="ts-fill" style={{ width: `${t.share}%` }} /></span>
             <span className="ts-pct">{t.share}%</span>
           </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export function Breakthroughs({ items }: {
+  items: { icon: string; t: string; d: string; src: string }[]
+}) {
+  return (
+    <div className="breaks up" style={st(1)}>
+      {items.map((it, i) => (
+        <div className="break" key={i} style={st(i + 1)}>
+          <span className="break-n" aria-hidden="true">{it.icon}</span>
+          <span className="break-t">{it.t}</span>
+          <span className="break-d">{it.d}</span>
+          <span className="break-src">{it.src}</span>
         </div>
       ))}
     </div>
