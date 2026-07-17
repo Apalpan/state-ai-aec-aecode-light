@@ -1,0 +1,34 @@
+{
+  "name": "genplus-deck-factory",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "GEN+ Deck Factory — motor de presentaciones premium con Remotion + React + TypeScript.",
+  "scripts": {
+    "studio": "remotion studio",
+    "player": "vite",
+    "player:build": "vite build",
+    "render": "remotion render Deck out/deck.mp4",
+    "render:hd": "remotion render Deck out/deck.mp4 --codec=h264 --crf=16",
+    "stills": "remotion still Deck out/frame.png --frame=0",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.2.8",
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.8",
+    "@fontsource-variable/space-grotesk": "^5.2.10",
+    "@remotion/fonts": "^4.0.230",
+    "@remotion/player": "4.0.230",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.230"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.230",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.5"
+  }
+}

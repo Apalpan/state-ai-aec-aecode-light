@@ -1,0 +1,212 @@
+{
+  "meta": {
+    "title": "Agentes de IA en la Construcción",
+    "subtitle": "Del plano estático al sistema que ejecuta",
+    "author": "GEN+",
+    "event": "GEN+ Deck Factory · Demo",
+    "date": "2026",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "theme": "genplus-dark"
+  },
+  "slides": [
+    {
+      "id": "cover",
+      "act": "pain",
+      "scene": "cover",
+      "durationInSeconds": 4.5,
+      "eyebrow": "GEN+ · Ingeniería + IA",
+      "title": "Agentes de IA en la Construcción",
+      "subtitle": "Del plano estático al sistema que ejecuta",
+      "accent": "green",
+      "transition": "rise",
+      "notes": "Abrir con calma. Dejar respirar el título 2s antes de hablar."
+    },
+    {
+      "id": "pain",
+      "act": "pain",
+      "scene": "statement",
+      "durationInSeconds": 5,
+      "eyebrow": "El dolor",
+      "title": "La construcción es el sector menos digitalizado del mundo —y lo paga en obra.",
+      "body": "Retrabajo, sobrecostos y decisiones que llegan tarde. El conocimiento vive en PDFs, correos y la cabeza de tres personas.",
+      "accent": "risk",
+      "transition": "fade",
+      "notes": "Aterrizar el dolor con un caso real de obra antes de pasar a la evidencia."
+    },
+    {
+      "id": "evidence",
+      "act": "evidence",
+      "scene": "metricWall",
+      "durationInSeconds": 6,
+      "eyebrow": "La evidencia",
+      "title": "El costo del sector analógico",
+      "metrics": [
+        { "value": 1.6, "prefix": "$", "suffix": "T", "decimals": 1, "label": "productividad perdida al año (McKinsey)", "accent": "risk" },
+        { "value": 80, "suffix": "%", "label": "de proyectos exceden presupuesto", "accent": "amber" },
+        { "value": 30, "suffix": "%", "label": "del esfuerzo es retrabajo", "accent": "amber" }
+      ],
+      "source": "McKinsey Global Institute · Construction Productivity",
+      "accent": "amber",
+      "transition": "rise",
+      "notes": "Los números suben en count-up. Pausar en el $1.6T."
+    },
+    {
+      "id": "tension",
+      "act": "tension",
+      "scene": "comparison",
+      "durationInSeconds": 6,
+      "eyebrow": "La tensión",
+      "title": "Ya tenemos los datos. No tenemos quién actúe sobre ellos.",
+      "comparison": {
+        "leftTitle": "Hoy · Software pasivo",
+        "rightTitle": "Falta · Sistema activo",
+        "left": [
+          "El BIM guarda geometría, no decide",
+          "Los dashboards muestran, no ejecutan",
+          "El humano traduce dato → acción, a mano",
+          "El conocimiento no se acumula"
+        ],
+        "right": [
+          "Un agente que lee el modelo y propone",
+          "Detecta interferencias antes de la obra",
+          "Convierte incidencia en orden de trabajo",
+          "Cada proyecto entrena al siguiente"
+        ]
+      },
+      "accent": "blue",
+      "transition": "wipe",
+      "notes": "Aquí se abre la brecha. La columna derecha aparece con retraso para crear tensión."
+    },
+    {
+      "id": "paradigm",
+      "act": "paradigm",
+      "scene": "statement",
+      "durationInSeconds": 5,
+      "eyebrow": "Nuevo paradigma",
+      "title": "El software deja de ser una herramienta. Se vuelve un equipo.",
+      "body": "Agentes especializados que leen el modelo, cruzan normativa, calculan y ejecutan —bajo supervisión humana.",
+      "accent": "green",
+      "transition": "rise",
+      "notes": "Este es el giro. Bajar el ritmo de voz, subir la mirada."
+    },
+    {
+      "id": "system",
+      "act": "system",
+      "scene": "nodeGraph",
+      "durationInSeconds": 7.5,
+      "eyebrow": "El sistema GEN+",
+      "title": "Una malla de agentes sobre el modelo",
+      "graph": {
+        "nodes": [
+          { "id": "bim", "label": "Modelo BIM", "x": 0.12, "y": 0.5, "kind": "bim", "accent": "blue" },
+          { "id": "orq", "label": "Orquestador", "x": 0.42, "y": 0.5, "kind": "agent", "accent": "green" },
+          { "id": "norm", "label": "Agente Normativa", "x": 0.72, "y": 0.2, "kind": "agent", "accent": "teal" },
+          { "id": "clash", "label": "Agente Interferencias", "x": 0.72, "y": 0.5, "kind": "agent", "accent": "teal" },
+          { "id": "cost", "label": "Agente Costos", "x": 0.72, "y": 0.8, "kind": "agent", "accent": "teal" },
+          { "id": "out", "label": "Órdenes de trabajo", "x": 0.94, "y": 0.5, "kind": "output", "accent": "green" }
+        ],
+        "edges": [
+          { "from": "bim", "to": "orq", "animated": true, "label": "geometría + metadata" },
+          { "from": "orq", "to": "norm", "animated": true },
+          { "from": "orq", "to": "clash", "animated": true },
+          { "from": "orq", "to": "cost", "animated": true },
+          { "from": "norm", "to": "out", "animated": true },
+          { "from": "clash", "to": "out", "animated": true },
+          { "from": "cost", "to": "out", "animated": true }
+        ]
+      },
+      "accent": "green",
+      "transition": "fade",
+      "notes": "El orquestador reparte. Cada agente es un especialista. Señalar el flujo animado."
+    },
+    {
+      "id": "flow",
+      "act": "system",
+      "scene": "flow",
+      "durationInSeconds": 7,
+      "eyebrow": "Cómo trabaja",
+      "title": "De la incidencia a la acción, sin manos",
+      "flow": [
+        { "label": "Observa", "detail": "Lee el modelo y los documentos de obra" },
+        { "label": "Razona", "detail": "Cruza normativa, geometría y costo" },
+        { "label": "Propone", "detail": "Genera opciones con impacto cuantificado" },
+        { "label": "Ejecuta", "detail": "Emite la orden tras validación humana" }
+      ],
+      "accent": "teal",
+      "transition": "wipe",
+      "notes": "Cuatro pasos. El cuarto siempre lleva humano en el loop —recalcarlo."
+    },
+    {
+      "id": "demo",
+      "act": "demo",
+      "scene": "demoFrame",
+      "durationInSeconds": 6,
+      "eyebrow": "Demo",
+      "title": "El agente de interferencias, en vivo",
+      "body": "Detecta un cruce estructura-instalaciones, calcula el sobrecosto y propone el reruteo en segundos.",
+      "media": { "type": "image", "src": "demo-clash.png", "caption": "GEN+ · Agente de interferencias" },
+      "accent": "blue",
+      "transition": "rise",
+      "notes": "Si hay demo real, embeber aquí. El marco deja hueco para captura/video."
+    },
+    {
+      "id": "impact-metrics",
+      "act": "impact",
+      "scene": "metricWall",
+      "durationInSeconds": 6,
+      "eyebrow": "El impacto",
+      "title": "Lo que cambia en obra",
+      "metrics": [
+        { "value": 42, "suffix": "%", "label": "menos retrabajo por interferencias", "accent": "green" },
+        { "value": 9, "suffix": "x", "label": "más rápido el ciclo detección→acción", "accent": "green" },
+        { "value": 18, "suffix": "%", "label": "ahorro en horas de coordinación", "accent": "teal" }
+      ],
+      "source": "GEN+ · pilotos internos (data ilustrativa)",
+      "accent": "green",
+      "transition": "rise",
+      "notes": "Marcar que la data es de piloto. No sobrevender."
+    },
+    {
+      "id": "quote",
+      "act": "impact",
+      "scene": "quote",
+      "durationInSeconds": 5,
+      "quote": {
+        "text": "No reemplazamos al ingeniero. Le damos un equipo que nunca duerme y que aprende de cada obra.",
+        "source": "GEN+"
+      },
+      "accent": "green",
+      "transition": "fade"
+    },
+    {
+      "id": "impact-statement",
+      "act": "impact",
+      "scene": "statement",
+      "durationInSeconds": 5,
+      "eyebrow": "La consecuencia",
+      "title": "El que adopta agentes hoy, construye con una ventaja que se compone en cada proyecto.",
+      "body": "Porque el sistema no solo ejecuta: acumula criterio. Cada obra deja el modelo más listo para la siguiente.",
+      "accent": "blue",
+      "transition": "rise"
+    },
+    {
+      "id": "decision",
+      "act": "decision",
+      "scene": "decision",
+      "durationInSeconds": 5.5,
+      "eyebrow": "La decisión",
+      "title": "Construyamos el equipo de agentes de tu operación.",
+      "bullets": [
+        { "label": "Diagnóstico de tu flujo BIM", "note": "1 semana" },
+        { "label": "Primer agente en piloto", "note": "4 semanas" },
+        { "label": "Malla GEN+ en producción", "note": "trimestre" }
+      ],
+      "subtitle": "gen.plus · hablemos",
+      "accent": "green",
+      "transition": "rise",
+      "notes": "Cierre con CTA claro y un solo siguiente paso. Dejar el logo en pantalla."
+    }
+  ]
+}
